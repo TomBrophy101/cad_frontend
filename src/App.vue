@@ -6,7 +6,7 @@ import { ref, onMounted } from 'vue'
 import axios from 'axios'
 
 // Configure remote API endpoints
-const API_BASE = 'http://localhost:8000/items'
+const API_BASE = `${(import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')}/items`
 
 const accounts = ref([])
 const form = ref({ id: null, username: '', email: '', password: '' })
